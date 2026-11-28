@@ -34,28 +34,44 @@ const html = `<!DOCTYPE html>
   html, body {
     margin: 0;
     padding: 0;
+    width: 100%;
+    overflow-x: hidden;
     background: transparent;
     color: var(--color-text-primary, #1f2328);
     font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
     font-size: 13px;
   }
-  #file-list { display: flex; flex-direction: column; gap: 6px; padding: 4px 0; }
+  #file-list { display: flex; flex-direction: column; gap: 6px; padding: 4px 0; width: 100%; min-width: 0; }
   .file-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; min-width: 0; overflow: hidden;
     padding: 6px 10px; border-radius: 8px;
     background: var(--color-background-secondary, rgba(128, 128, 128, 0.07));
     border: 1px solid var(--color-border-primary, rgba(128, 128, 128, 0.2));
   }
   .file-main {
-    display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1;
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+    column-gap: 7px; row-gap: 1px; min-width: 0; max-width: 100%; flex: 1 1 0%; overflow: hidden;
     padding: 0; border: none; background: transparent; color: inherit;
     font: inherit; text-align: left; cursor: pointer;
   }
   .file-main:hover .fname { text-decoration: underline; color: var(--color-text-info, #2563eb); }
-  .ico { flex-shrink: 0; font-size: 14px; }
-  .fname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fmeta { font-size: 11.5px; color: var(--color-text-secondary, #656d76); white-space: nowrap; flex-shrink: 0; }
+  .ico { grid-column: 1; grid-row: 1 / -1; font-size: 14px; line-height: 1; }
+  .fname {
+    grid-column: 2; display: block; min-width: 0; max-width: 100%;
+    font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .fmeta {
+    grid-column: 2; display: block; min-width: 0; max-width: 100%;
+    font-size: 11.5px; line-height: 1.3; color: var(--color-text-secondary, #656d76);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
   .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  @media (max-width: 380px) {
+    .file-row { flex-wrap: wrap; gap: 6px 10px; }
+    .file-main { flex: 1 1 100%; }
+    .actions { width: 100%; justify-content: flex-end; }
+  }
   .btn { padding: 4px 9px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: opacity 0.15s; }
   .btn:hover { opacity: 0.88; }
   .btn:disabled { opacity: 0.65; cursor: default; }
