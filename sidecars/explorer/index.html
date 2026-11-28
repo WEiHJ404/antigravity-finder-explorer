@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finder 文件树</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="filter-input" type="text" placeholder="筛选文件名（右键菜单 · 双击直达 Finder）" autocomplete="off" />
+      </div>
+      <button id="btn-hidden" class="icon-btn" title="显示/隐藏 .开头隐藏文件夹">.*</button>
+      <button id="btn-refresh" class="icon-btn" title="刷新目录树">↻</button>
+    </header>
+
+    <div id="status-toast" class="toast hidden"></div>
+
+    <main id="tree-root" class="tree-root" role="tree"></main>
+  </div>
+
+  <!-- Native-style Right-Click Context Menu -->
+  <div id="ctx-menu" class="ctx-menu hidden" role="menu">
+    <button type="button" class="ctx-item primary" data-act="reveal">
+      <span class="ctx-ico">📍</span>
+      <span>Reveal in Finder（在访达中显示）</span>
+    </button>
+    <button type="button" class="ctx-item" data-act="open">
+      <span class="ctx-ico">🚀</span>
+      <span>Open in Default App（默认应用打开）</span>
+    </button>
+    <button type="button" class="ctx-item" data-act="preview">
+      <span class="ctx-ico">👁️</span>
+      <span>Preview in Tab（右侧标签页预览）</span>
+    </button>
+    <div class="ctx-sep"></div>
+    <button type="button" class="ctx-item" data-act="terminal">
+      <span class="ctx-ico">💻</span>
+      <span>Open in Terminal（在终端打开目录）</span>
+    </button>
+    <button type="button" class="ctx-item" data-act="copy">
+      <span class="ctx-ico">📋</span>
+      <span>Copy Path（复制完整路径）</span>
+    </button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

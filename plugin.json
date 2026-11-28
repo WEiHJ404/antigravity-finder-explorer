@@ -1,0 +1,14 @@
+{
+  "name": "finder-explorer",
+  "displayName": "Finder Explorer",
+  "version": "1.0.0",
+  "description": "Right-click 'Reveal in Finder' workspace file tree in the side pane + inline 'Reveal in Finder' file action bars in chat.",
+  "author": "WEiHJ404",
+  "repository": "https://github.com/WEiHJ404/antigravity-finder-explorer",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Finder Explorer panel so I can reveal workspace files in Finder",
+    "List the key output files in this workspace with Reveal in Finder buttons",
+    "Show me where the generated deliverables are saved"
+  ]
+}

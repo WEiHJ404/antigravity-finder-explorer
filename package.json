@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-finder-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Antigravity plugin adding a right-click 'Reveal in Finder' workspace tree and inline 'Reveal in Finder' chat buttons.",
+  "type": "module",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "esbuild": "^0.25.0",
+    "zod": "^3.24.0"
+  },
+  "license": "MIT"
+}
